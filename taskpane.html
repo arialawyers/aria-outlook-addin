@@ -53,10 +53,11 @@
     .fileRow i { color: #777; font-style: normal; margin-left: auto; white-space: nowrap; }
     .sendTo .grp { font-weight: 600; margin: 8px 0 2px; color: #605e5c; font-size: 11px; text-transform: uppercase; }
     .sendTo .rcp { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid #f3f2f1; }
+    .sendTo .rcp input { flex: 0 0 auto; margin: 0; }
+    .sendBtns { display: flex; gap: 6px; margin-top: 8px; } .sendBtns button { flex: 1; padding: 6px 4px; border: 0; border-radius: 3px; background: #3e2c1c; color: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
     .sendTo .rcp .who { flex: 1; min-width: 0; }
     .sendTo .rcp .who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sendTo .rcp .who i { font-style: normal; color: #605e5c; font-size: 11px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sendTo .rcp button { padding: 2px 7px; font-size: 11px; min-width: 0; }
     .whoList { max-height: 150px; overflow: auto; border: 1px solid #e1dfdd; border-radius: 3px; padding: 4px 6px; }
     .whoList label { display: block; padding: 2px 0; }
     .docbox { border: 1px solid #e3e3e3; border-radius: 3px; padding: 8px; margin: 10px 0 4px; }
@@ -75,16 +76,22 @@
   </style>
 </head>
 <body>
-  <header><img src="assets/logo.png?v=1796190024192" alt="Aria Lawyers" /><small>Management System</small></header>
+  <header><img src="assets/logo.png?v=1796206308047" alt="Aria Lawyers" /><small>Management System</small></header>
   <main>
     <div id="subject"></div>
     <div id="status" class="status info" hidden></div>
-    <p id="composeHelp" class="muted" hidden>Choose the matter, then click the green button and send your email as normal. The sent email is saved to the matter automatically.</p>
+    <p id="composeHelp" class="muted" hidden>Click the matter: this email is saved to it automatically after you send it (with the ticked options below). No button needed.</p>
     <button id="unsave" class="linkbtn" hidden>Remove this email from the matter</button>
     <input id="search" type="search" placeholder="Search matter number, client or other party…" autocomplete="off" />
     <div id="results"></div>
     <div id="ask" class="ask" hidden><div id="askText"></div><div class="row"><button id="askYes" class="yes">Yes</button><button id="askNo">Cancel</button></div></div>
     <div class="muted">Selected: <b id="selName">—</b> <a id="openMatter" hidden target="_blank">Open matter ›</a></div>
+
+    <details id="sendToBox" class="docbox" hidden>
+      <summary><b>Send to…</b> <span class="muted">(choose people from this matter)</span></summary>
+      <div id="sendToList" class="sendTo"><div class="empty">Choose the matter first.</div></div>
+      <div class="sendBtns"><button id="sendTo_To">Add to To</button><button id="sendTo_Cc">Add to Cc</button><button id="sendTo_Bcc">Add to Bcc</button></div>
+    </details>
 
     <div id="docBox" class="docbox">
       <div class="docHead"><b>Matter documents folder</b> <a id="openDocs" hidden target="_blank">Open folder ›</a></div>
@@ -106,10 +113,6 @@
     <button id="save" disabled>Save to matter</button>
     <p id="done" hidden><a id="viewMatter" target="_blank">View matter ›</a></p>
 
-    <details id="sendToBox" class="docbox" hidden open>
-      <summary><b>Send to…</b></summary>
-      <div id="sendToList" class="sendTo"><div class="empty">Choose the matter first.</div></div>
-    </details>
 
     <details id="attachBox" class="docbox" hidden>
       <summary><b>Attach from SharePoint documents</b></summary>
@@ -136,7 +139,7 @@
       <button id="taskBtn" class="small">Create task</button>
     </details>
     <div id="sweep" class="status info" hidden></div>
-    <p class="muted" style="font-size:11px;color:#888">Panel 2 Dec, 3:40 pm · arialawyers.github.io</p>
+    <p class="muted" style="font-size:11px;color:#888">Panel 2 Dec, 8:11 pm · arialawyers.github.io</p>
     <p class="muted"><a id="openApp" target="_blank">Open Aria Lawyers Management System</a></p>
   </main>
   <script>
@@ -145,6 +148,6 @@
     window.addEventListener('unhandledrejection', function (e) { var el = document.getElementById('status'); if (el) { el.hidden = false; el.className = 'status error'; el.textContent = 'Start-up error: ' + ((e.reason && e.reason.message) || e.reason); } });
     setTimeout(function () { var el = document.getElementById('status'); if (el && !window.__ariaStarted) { el.hidden = false; el.className = 'status error'; el.textContent = 'Outlook did not start the panel (Office.onReady did not fire). Close and reopen it.'; } }, 12000);
   </script>
-  <script src="taskpane.js?v=1796190024192"></script>
+  <script src="taskpane.js?v=1796206308047"></script>
 </body>
 </html>
