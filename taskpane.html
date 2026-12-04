@@ -76,7 +76,7 @@
   </style>
 </head>
 <body>
-  <header><img src="assets/logo.png?v=1796206308047" alt="Aria Lawyers" /><small>Management System</small></header>
+  <header><img src="assets/logo.png?v=1796344284646" alt="Aria Lawyers" /><small>Management System</small></header>
   <main>
     <div id="subject"></div>
     <div id="status" class="status info" hidden></div>
@@ -87,6 +87,7 @@
     <div id="ask" class="ask" hidden><div id="askText"></div><div class="row"><button id="askYes" class="yes">Yes</button><button id="askNo">Cancel</button></div></div>
     <div class="muted">Selected: <b id="selName">—</b> <a id="openMatter" hidden target="_blank">Open matter ›</a></div>
 
+    <button id="attachWin" hidden title="Opens a window with every document and email in this matter">📎 Attach documents and emails…</button>
     <details id="sendToBox" class="docbox" hidden>
       <summary><b>Send to…</b> <span class="muted">(choose people from this matter)</span></summary>
       <div id="sendToList" class="sendTo"><div class="empty">Choose the matter first.</div></div>
@@ -115,7 +116,7 @@
 
 
     <details id="attachBox" class="docbox" hidden>
-      <summary><b>Attach from SharePoint documents</b></summary>
+      <summary><b>Attach from SharePoint documents</b> <span class="muted">(small list – the Attach button above opens a bigger window)</span></summary>
       <div id="places" class="places"></div>
       <div id="crumbs" class="crumbs"></div>
       <input id="fileSearch" type="search" placeholder="Filter this folder" style="margin-top:6px" />
@@ -139,7 +140,7 @@
       <button id="taskBtn" class="small">Create task</button>
     </details>
     <div id="sweep" class="status info" hidden></div>
-    <p class="muted" style="font-size:11px;color:#888">Panel 2 Dec, 8:11 pm · arialawyers.github.io</p>
+    <p class="muted" style="font-size:11px;color:#888">Panel 4 Dec, 10:31 am · arialawyers.github.io</p>
     <p class="muted"><a id="openApp" target="_blank">Open Aria Lawyers Management System</a></p>
   </main>
   <script>
@@ -148,6 +149,6 @@
     window.addEventListener('unhandledrejection', function (e) { var el = document.getElementById('status'); if (el) { el.hidden = false; el.className = 'status error'; el.textContent = 'Start-up error: ' + ((e.reason && e.reason.message) || e.reason); } });
     setTimeout(function () { var el = document.getElementById('status'); if (el && !window.__ariaStarted) { el.hidden = false; el.className = 'status error'; el.textContent = 'Outlook did not start the panel (Office.onReady did not fire). Close and reopen it.'; } }, 12000);
   </script>
-  <script src="taskpane.js?v=1796206308047"></script>
+  <script src="taskpane.js?v=1796344284646"></script>
 </body>
 </html>
