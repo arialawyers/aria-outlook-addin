@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Email to</title>
+<script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; color: #323130; height: 100vh; display: flex; flex-direction: column; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0; padding: 16px 20px 10px; }
+  #people { flex: 1; overflow: auto; margin: 0 20px; border: 1px solid #e1dfdd; }
+  .grp { background: #f3f2f1; padding: 8px 12px; font-weight: 600; text-transform: uppercase; font-size: 13px; border-bottom: 1px solid #e1dfdd; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-bottom: 1px solid #f3f2f1; }
+  .row:hover { background: #f6efe4; }
+  .add { min-width: 92px; padding: 7px 10px; font: inherit; font-weight: 600; border: 1px solid #c8c6c4; background: #fff; border-radius: 3px; cursor: pointer; }
+  .add:hover:not(:disabled) { background: #3e2c1c; color: #fff; border-color: #3e2c1c; }
+  .add:disabled { color: #a19f9d; cursor: default; }
+  .who b { display: block; } .mail { color: #605e5c; font-size: 13px; } .missing { color: #a4262c; font-size: 13px; }
+  .empty { color: #8a8886; padding: 10px 12px; }
+  .fields { margin: 12px 20px 0; border: 1px solid #e1dfdd; padding: 8px; }
+  .line { display: flex; align-items: flex-start; gap: 10px; padding: 4px; border-radius: 3px; }
+  .line.on { background: #f6efe4; }
+  .line label { width: 64px; display: flex; align-items: center; gap: 6px; padding-top: 8px; font-weight: 600; cursor: pointer; }
+  .box { flex: 1; min-height: 40px; border: 1px solid #c8c6c4; background: #fff; padding: 4px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; cursor: text; }
+  .chip { background: #e8dccb; border-radius: 12px; padding: 3px 4px 3px 10px; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+  .chip button { border: 0; background: none; cursor: pointer; font-size: 15px; line-height: 1; padding: 0 4px; }
+  .box input { flex: 1; min-width: 200px; border: 0; outline: none; font: inherit; padding: 4px; }
+  footer { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px; }
+  footer button { padding: 8px 26px; font: inherit; font-weight: 600; border-radius: 3px; cursor: pointer; }
+  #done { background: #3e2c1c; color: #fff; border: 0; } #cancel { background: #fff; border: 1px solid #8a8886; }
+</style>
+</head>
+<body>
+  <h1 id="title">Email to</h1>
+  <div id="people"><div class="empty">Loading the matter's people…</div></div>
+  <div class="fields">
+    <div class="line" id="line_to"><label><input type="radio" name="f" id="r_to" checked /> To:</label><div class="box" id="f_to"></div></div>
+    <div class="line" id="line_cc"><label><input type="radio" name="f" id="r_cc" /> Cc:</label><div class="box" id="f_cc"></div></div>
+    <div class="line" id="line_bcc"><label><input type="radio" name="f" id="r_bcc" /> Bcc:</label><div class="box" id="f_bcc"></div></div>
+  </div>
+  <footer><button id="cancel">Cancel</button><button id="done">Done</button></footer>
+  <script type="text/javascript" src="sendto.js?v=1796357241675"></script>
+</body>
+</html>
