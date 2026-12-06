@@ -58,6 +58,8 @@
     .sendTo .rcp .who { flex: 1; min-width: 0; }
     .sendTo .rcp .who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sendTo .rcp .who i { font-style: normal; color: #605e5c; font-size: 11px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .composeSave { margin: 6px 0 8px; padding: 8px 10px; background: #f6efe4; border-left: 4px solid #8a6d45; }
+    .composeSave.off { background: #f3f2f1; border-left-color: #a19f9d; }
     .taskDone { margin-top: 8px; padding: 8px 10px; background: #dff6dd; border-left: 4px solid #107c10; border-radius: 2px; }
     .whoList { max-height: 150px; overflow: auto; border: 1px solid #e1dfdd; border-radius: 3px; padding: 4px 6px; }
     .whoList label { display: block; padding: 2px 0; }
@@ -77,10 +79,11 @@
   </style>
 </head>
 <body>
-  <header><img src="assets/logo.png?v=1796431633367" alt="Aria Lawyers" /><small>Management System</small></header>
+  <header><img src="assets/logo.png?v=1796541734596" alt="Aria Lawyers" /><small>Management System</small></header>
   <main>
     <div id="subject"></div>
     <div id="status" class="status info" hidden></div>
+    <div id="composeSave" class="composeSave" hidden>Will be saved to <b id="composeSaveTo"></b> after sending.<br /><a href="#" id="chgMatter">Change matter</a> · <a href="#" id="noSaveLink">Don't save this email</a></div>
     <p id="composeHelp" class="muted" hidden>Click the matter: this email is saved to it automatically after you send it (with the ticked options below). No button needed.</p>
     <button id="unsave" class="linkbtn" hidden>Remove this email from the matter</button>
     <input id="search" type="search" placeholder="Search matter number, client or other party…" autocomplete="off" />
@@ -139,7 +142,7 @@
       <div id="taskDone" class="taskDone" hidden><b>✓ Task saved.</b> <span id="taskDoneText"></span><br /><a href="#" id="taskAgain">Create another task</a></div>
     </details>
     <div id="sweep" class="status info" hidden></div>
-    <p class="muted" style="font-size:11px;color:#888">Panel 5 Dec, 10:47 am · arialawyers.github.io</p>
+    <p class="muted" style="font-size:11px;color:#888">Panel 6 Dec, 5:22 pm · arialawyers.github.io</p>
     <p class="muted"><a id="openApp" target="_blank">Open Aria Lawyers Management System</a></p>
   </main>
   <script>
@@ -148,6 +151,6 @@
     window.addEventListener('unhandledrejection', function (e) { var el = document.getElementById('status'); if (el) { el.hidden = false; el.className = 'status error'; el.textContent = 'Start-up error: ' + ((e.reason && e.reason.message) || e.reason); } });
     setTimeout(function () { var el = document.getElementById('status'); if (el && !window.__ariaStarted) { el.hidden = false; el.className = 'status error'; el.textContent = 'Outlook did not start the panel (Office.onReady did not fire). Close and reopen it.'; } }, 12000);
   </script>
-  <script src="taskpane.js?v=1796431633367"></script>
+  <script src="taskpane.js?v=1796541734596"></script>
 </body>
 </html>
