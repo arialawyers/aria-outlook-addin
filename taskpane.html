@@ -79,7 +79,7 @@
   </style>
 </head>
 <body>
-  <header><img src="assets/logo.png?v=1796541734596" alt="Aria Lawyers" /><small>Management System</small></header>
+  <header><img src="assets/logo.png?v=1796605261795" alt="Aria Lawyers" /><small>Management System</small></header>
   <main>
     <div id="subject"></div>
     <div id="status" class="status info" hidden></div>
@@ -103,7 +103,7 @@
       <div class="row nf" style="display:none"><input id="newFolder" type="text" placeholder="New folder name (created inside the folder above)" /><button id="addFolder">Create</button></div>
     </div>
 
-    <label><input type="checkbox" id="saveAtts" checked /> Also save attachments (to the folders chosen above)</label>
+    <input type="checkbox" id="saveAtts" hidden /><!-- set by the Save the attachments window -->
 
     <label><input type="checkbox" id="addTime" checked /> Record time for this email</label>
     <div id="waitBox" class="waitBox"><label><input type="checkbox" id="waitReply" /> ⏰ Waiting for a reply (e.g. client approval): task + follow-up after <input type="number" id="waitDays" value="3" min="1" style="width:46px;padding:3px" /> days</label></div>
@@ -142,7 +142,7 @@
       <div id="taskDone" class="taskDone" hidden><b>✓ Task saved.</b> <span id="taskDoneText"></span><br /><a href="#" id="taskAgain">Create another task</a></div>
     </details>
     <div id="sweep" class="status info" hidden></div>
-    <p class="muted" style="font-size:11px;color:#888">Panel 6 Dec, 5:22 pm · arialawyers.github.io</p>
+    <p class="muted" style="font-size:11px;color:#888">Panel 7 Dec, 11:01 am · arialawyers.github.io</p>
     <p class="muted"><a id="openApp" target="_blank">Open Aria Lawyers Management System</a></p>
   </main>
   <script>
@@ -151,6 +151,6 @@
     window.addEventListener('unhandledrejection', function (e) { var el = document.getElementById('status'); if (el) { el.hidden = false; el.className = 'status error'; el.textContent = 'Start-up error: ' + ((e.reason && e.reason.message) || e.reason); } });
     setTimeout(function () { var el = document.getElementById('status'); if (el && !window.__ariaStarted) { el.hidden = false; el.className = 'status error'; el.textContent = 'Outlook did not start the panel (Office.onReady did not fire). Close and reopen it.'; } }, 12000);
   </script>
-  <script src="taskpane.js?v=1796541734596"></script>
+  <script src="taskpane.js?v=1796605261795"></script>
 </body>
 </html>
