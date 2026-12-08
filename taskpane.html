@@ -79,13 +79,14 @@
   </style>
 </head>
 <body>
-  <header><img src="assets/logo.png?v=1796605261795" alt="Aria Lawyers" /><small>Management System</small></header>
+  <header><img src="assets/logo.png?v=1796694297118" alt="Aria Lawyers" /><small>Management System</small></header>
   <main>
     <div id="subject"></div>
     <div id="status" class="status info" hidden></div>
     <div id="composeSave" class="composeSave" hidden>Will be saved to <b id="composeSaveTo"></b> after sending.<br /><a href="#" id="chgMatter">Change matter</a> · <a href="#" id="noSaveLink">Don't save this email</a></div>
     <p id="composeHelp" class="muted" hidden>Click the matter: this email is saved to it automatically after you send it (with the ticked options below). No button needed.</p>
-    <button id="unsave" class="linkbtn" hidden>Remove this email from the matter</button>
+    <div id="readSaved" class="composeSave" hidden></div>
+    <button id="unsave" class="linkbtn" hidden style="display:none">Remove this email from the matter</button>
     <input id="search" type="search" placeholder="Search matter number, client or other party…" autocomplete="off" />
     <div id="results"></div>
     <div id="ask" class="ask" hidden><div id="askText"></div><div class="row"><button id="askYes" class="yes">Yes</button><button id="askNo">Cancel</button></div></div>
@@ -112,7 +113,7 @@
       <input id="timeSubject" type="text" style="margin-top:6px" />
     </div>
 
-    <button id="save" disabled>Save to matter</button>
+    <button id="save" disabled hidden>Save to matter</button>
     <p id="done" hidden><a id="viewMatter" target="_blank">View matter ›</a></p>
 
 
@@ -142,7 +143,7 @@
       <div id="taskDone" class="taskDone" hidden><b>✓ Task saved.</b> <span id="taskDoneText"></span><br /><a href="#" id="taskAgain">Create another task</a></div>
     </details>
     <div id="sweep" class="status info" hidden></div>
-    <p class="muted" style="font-size:11px;color:#888">Panel 7 Dec, 11:01 am · arialawyers.github.io</p>
+    <p class="muted" style="font-size:11px;color:#888">Panel 8 Dec, 11:44 am · arialawyers.github.io</p>
     <p class="muted"><a id="openApp" target="_blank">Open Aria Lawyers Management System</a></p>
   </main>
   <script>
@@ -151,6 +152,6 @@
     window.addEventListener('unhandledrejection', function (e) { var el = document.getElementById('status'); if (el) { el.hidden = false; el.className = 'status error'; el.textContent = 'Start-up error: ' + ((e.reason && e.reason.message) || e.reason); } });
     setTimeout(function () { var el = document.getElementById('status'); if (el && !window.__ariaStarted) { el.hidden = false; el.className = 'status error'; el.textContent = 'Outlook did not start the panel (Office.onReady did not fire). Close and reopen it.'; } }, 12000);
   </script>
-  <script src="taskpane.js?v=1796605261795"></script>
+  <script src="taskpane.js?v=1796694297118"></script>
 </body>
 </html>
