@@ -76,14 +76,15 @@
     .dirRow { display: flex; gap: 6px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #f2f2f2; background: #fff; padding: 6px 8px; cursor: pointer; font: inherit; }
     .dirRow:hover { background: #f8f4ec; } .dirRow .go { margin-left: auto; color: #999; }
     .pdfOpt { margin-left: auto; font-size: 11px; color: #3e2c1c; display: inline-flex; gap: 3px; align-items: center; white-space: nowrap; }
-  </style>
+    .linkBtn { background: none; border: 0; padding: 0; margin: 0; color: #0f6cbd; text-decoration: underline; cursor: pointer; font: inherit; }
+</style>
 </head>
 <body>
-  <header><img src="assets/logo.png?v=1796798638046" alt="Aria Lawyers" /><small>Management System</small></header>
+  <header><img src="assets/logo.png?v=1796839378475" alt="Aria Lawyers" /><small>Management System</small></header>
   <main>
     <div id="subject"></div>
     <div id="status" class="status info" hidden></div>
-    <div id="composeSave" class="composeSave" hidden>Will be saved to <b id="composeSaveTo"></b> after sending.<br /><a href="#" id="chgMatter">Change matter</a> · <a href="#" id="noSaveLink">Don't save this email</a></div>
+    <div id="composeSave" class="composeSave" hidden>Will be saved to <b id="composeSaveTo"></b> after sending.<br /><button type="button" class="linkBtn" id="chgMatter">Change matter</button> · <button type="button" class="linkBtn" id="noSaveLink">Don't save this email</button></div>
     <p id="composeHelp" class="muted" hidden>Click the matter: this email is saved to it automatically after you send it (with the ticked options below). No button needed.</p>
     <div id="readSaved" class="composeSave" hidden></div>
     <button id="unsave" class="linkbtn" hidden style="display:none">Remove this email from the matter</button>
@@ -140,10 +141,10 @@
       <label class="lbl">Details</label><textarea id="taskDetails" rows="3"></textarea>
       <label class="chk" id="taskLinkRow"><input type="checkbox" id="taskLinkEmail" checked /> Attach this email to the task</label>
       <button id="taskBtn" class="small">Create task</button>
-      <div id="taskDone" class="taskDone" hidden><b>✓ Task saved.</b> <span id="taskDoneText"></span><br /><a href="#" id="taskAgain">Create another task</a></div>
+      <div id="taskDone" class="taskDone" hidden><b>✓ Task saved.</b> <span id="taskDoneText"></span><br /><button type="button" class="linkBtn" id="taskAgain">Create another task</button></div>
     </details>
     <div id="sweep" class="status info" hidden></div>
-    <p class="muted" style="font-size:11px;color:#888">Panel 9 Dec, 4:43 pm · arialawyers.github.io</p>
+    <p class="muted" style="font-size:11px;color:#888">Panel 10 Dec, 4:02 am · arialawyers.github.io</p>
     <p class="muted"><a id="openApp" target="_blank">Open Aria Lawyers Management System</a></p>
   </main>
   <script>
@@ -152,6 +153,6 @@
     window.addEventListener('unhandledrejection', function (e) { var el = document.getElementById('status'); if (el) { el.hidden = false; el.className = 'status error'; el.textContent = 'Start-up error: ' + ((e.reason && e.reason.message) || e.reason); } });
     setTimeout(function () { var el = document.getElementById('status'); if (el && !window.__ariaStarted) { el.hidden = false; el.className = 'status error'; el.textContent = 'Outlook did not start the panel (Office.onReady did not fire). Close and reopen it.'; } }, 12000);
   </script>
-  <script src="taskpane.js?v=1796798638046"></script>
+  <script src="taskpane.js?v=1796839378475"></script>
 </body>
 </html>
