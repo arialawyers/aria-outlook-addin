@@ -80,7 +80,7 @@
 </style>
 </head>
 <body>
-  <header><img src="assets/logo.png?v=1797308117500" alt="Aria Lawyers" /><small>Management System</small></header>
+  <header><img src="assets/logo.png?v=1797364931434" alt="Aria Lawyers" /><small>Management System</small></header>
   <main>
     <div id="subject"></div>
     <div id="status" class="status info" hidden></div>
@@ -150,7 +150,7 @@
       <div id="taskDone" class="taskDone" hidden><b>✓ Task saved.</b> <span id="taskDoneText"></span><br /><button type="button" class="linkBtn" id="taskAgain">Create another task</button></div>
     </details>
     <div id="sweep" class="status info" hidden></div>
-    <p class="muted" style="font-size:11px;color:#888">Panel 15 Dec, 2:15 pm · arialawyers.github.io</p>
+    <p class="muted" style="font-size:11px;color:#888">Panel 16 Dec, 6:02 am · arialawyers.github.io</p>
     <p class="muted"><a id="openApp" target="_blank">Open Aria Lawyers Management System</a></p>
   </main>
   <script>
@@ -159,6 +159,6 @@
     window.addEventListener('unhandledrejection', function (e) { var el = document.getElementById('status'); if (el) { el.hidden = false; el.className = 'status error'; el.textContent = 'Start-up error: ' + ((e.reason && e.reason.message) || e.reason); } });
     setTimeout(function () { var el = document.getElementById('status'); if (el && !window.__ariaStarted) { el.hidden = false; el.className = 'status error'; el.textContent = 'Outlook did not start the panel (Office.onReady did not fire). Close and reopen it.'; } }, 12000);
   </script>
-  <script src="taskpane.js?v=1797308117500"></script>
+  <script src="taskpane.js?v=1797364931434"></script>
 </body>
 </html>
